@@ -1,0 +1,5 @@
+Zet hier je eigen foto's neer (jpg, png, webp of svg).
+Verwijs ernaar in questions.js met bijvoorbeeld:  afbeelding: "images/kerst-2019.jpg"
+
+Tip: maak foto's niet groter dan ±1920 px breed (scheelt laadtijd op de tv).
+Let op: bestandsnamen zijn hoofdlettergevoelig op GitHub Pages ("Foto.JPG" ≠ "foto.jpg").

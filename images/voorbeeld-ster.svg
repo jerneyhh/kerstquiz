@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1d3a2e"/><stop offset="1" stop-color="#050b08"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset=".4" stop-color="#d9a441" stop-opacity=".35"/><stop offset="1" stop-color="#d9a441" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#e3b65a"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="430" r="420" fill="url(#glow)"/>
+  <g transform="translate(800 430)">
+    <polygon points="0,-300 70,-95 290,-92 115,40 180,250 0,125 -180,250 -115,40 -290,-92 -70,-95" fill="url(#gold)" stroke="#fff1c4" stroke-width="4"/>
+    <polygon points="0,-300 0,125 70,-95" fill="#fff" opacity=".18"/>
+    <polygon points="0,125 180,250 115,40" fill="#000" opacity=".18"/>
+  </g>
+  <g fill="#fff" opacity=".7"><circle cx="210" cy="160" r="3"/><circle cx="1380" cy="210" r="4"/><circle cx="1240" cy="720" r="2.5"/><circle cx="330" cy="700" r="3.5"/><circle cx="1480" cy="520" r="2"/><circle cx="120" cy="460" r="2"/></g>
+</svg>
