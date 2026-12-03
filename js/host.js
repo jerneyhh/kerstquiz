@@ -1039,7 +1039,7 @@
       const fx = q.type === "onthulling" && !forReveal ? q.effect : "";
       const src = esc(q.afbeelding);
       const focus = Array.isArray(q.zoomOp) ? q.zoomOp : [50, 40];
-      const style = fx ? `style="--dur:${q.tijd * 0.92}s;--fx:${focus[0]}%;--fy:${focus[1]}%"` : "";
+      const style = fx ? `style="--dur:${Math.min(q.tijd * 0.92, Number(q.effectTijd) || q.tijd * 0.92)}s;--fx:${focus[0]}%;--fy:${focus[1]}%"` : "";
       const inner =
         fx === "puzzel" || fx === "blokjes"
           ? `<div class="fx-frame" id="fxFrame"></div>`
@@ -1132,7 +1132,7 @@
       frame.style.width = w + "px";
       frame.style.height = h + "px";
       const portrait = r < 1;
-      const total = q.tijd * 1000 * 0.9;
+      const total = Math.min(q.tijd * 0.9, Number(q.effectTijd) || q.tijd * 0.9) * 1000;
       const url = `url("${q.afbeelding.replace(/"/g, '\\"')}")`;
       if (q.effect === "puzzel") {
         const cols = portrait ? 3 : 4,

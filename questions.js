@@ -29,6 +29,7 @@
      onthulling   afbeelding + óf (antwoorden + juist) óf geaccepteerd.
                   effect: "wazig" (standaard) | "zoom" | "puzzel" | "blokjes"
                   zoomOp: [x, y] in procenten — waar de zoom begint (alleen bij "zoom")
+                  effectTijd: seconden die het effect duurt (standaard bijna de hele timer)
                   Sneller goed = meer punten.
 
    Extra:
@@ -87,10 +88,10 @@ window.QUIZ = {
     },
     {
       type: "meerkeuze",
-      vraag: "Wat gebeurde er met Thomas' vorige motor?",
-      emoji: "🏍️",
-      antwoorden: ["Gestolen", "Total loss gereden", "Verkocht voor een Awakenings-ticket", "Weggegeven aan Kenly"],
-      juist: "Gestolen",
+      vraag: "Hoe zwaar is Max zijn slurf?",
+      emoji: "🐘",
+      antwoorden: ["80% van zijn lichaamsgewicht", "6,7 kilo 🤲", "Ongeveer één Jaap", "Zwaarder dan de gestolen motor van Thomas"],
+      juist: "80% van zijn lichaamsgewicht",
       tussenstand: true,
     },
 
@@ -115,6 +116,7 @@ window.QUIZ = {
     {
       type: "onthulling",
       effect: "puzzel",
+      effectTijd: 15,
       vraag: "Wie is dit?",
       afbeelding: "images/foto-13.jpg",
       geaccepteerd: ["Thomas"],
@@ -122,7 +124,7 @@ window.QUIZ = {
     },
     {
       type: "foto",
-      vraag: "Wie staat hier naast Nanda?",
+      vraag: "Wie zie je hier?",
       afbeelding: "images/foto-14.jpg",
       geaccepteerd: ["Jerney"],
       tijd: 25,
@@ -130,6 +132,7 @@ window.QUIZ = {
     {
       type: "onthulling",
       effect: "blokjes",
+      effectTijd: 15,
       vraag: "Who is this queen? 👑",
       afbeelding: "images/foto-15.jpg",
       geaccepteerd: ["Jonah", "Johan", "Soliddick"],
@@ -171,10 +174,11 @@ window.QUIZ = {
       type: "slider",
       vraag: "Hoeveel procent van de tijd praat Jonah door iemand anders heen?",
       emoji: "🗣️",
+      uitleg: "SIX SEVEN 🤲 — natuurlijk is het 67.",
       min: 0,
       max: 100,
       stap: 1,
-      juist: 87,
+      juist: 67,
       eenheid: "%",
       marge: 35,
       tussenstand: true,
@@ -212,7 +216,7 @@ window.QUIZ = {
     {
       type: "meerkeuze",
       vraag: "Waarom gaan Bas en Cait op 13 oktober 2028 trouwen?",
-      afbeelding: "images/foto-23.jpeg",
+      afbeelding: "images/foto-23.jpg",
       antwoorden: ["Omdat het vrijdag de 13e is", "Omdat Keanu dan pas verlof heeft", "Omdat Joyce dan pas kan", "Omdat GTA 6 dan hopelijk uit is"],
       juist: "Omdat het vrijdag de 13e is",
       dubbel: true,
