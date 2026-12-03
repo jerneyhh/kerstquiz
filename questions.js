@@ -216,7 +216,7 @@ window.QUIZ = {
     {
       type: "meerkeuze",
       vraag: "Waarom gaan Bas en Cait op 13 oktober 2028 trouwen?",
-      afbeelding: "images/foto-23.jpg",
+      afbeelding: "images/foto-23.jpeg",
       antwoorden: ["Omdat het vrijdag de 13e is", "Omdat Keanu dan pas verlof heeft", "Omdat Joyce dan pas kan", "Omdat GTA 6 dan hopelijk uit is"],
       juist: "Omdat het vrijdag de 13e is",
       dubbel: true,
