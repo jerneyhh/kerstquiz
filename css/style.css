@@ -250,6 +250,9 @@ body.idle { cursor: none; }
 
 /* Intro */
 .intro { text-align: center; display: flex; flex-direction: column; align-items: center; max-width: 72rem; }
+.intro-round { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin-bottom: 1.4rem; font-family: var(--display); font-style: italic; font-size: 2rem; color: var(--cream); animation: fadeUp 0.8s var(--ease) both; }
+.intro-round span { font-family: var(--sans); font-style: normal; font-size: 0.8rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); padding: 0.35em 1.1em; border: 1px solid var(--line); border-radius: 999px; }
+.intro-round.m { font-size: 1.3rem; margin-bottom: 0.4rem; }
 .intro-num {
   font-family: var(--display); font-size: 13rem; line-height: 0.9; font-weight: 300; letter-spacing: -0.04em;
   color: transparent; -webkit-text-stroke: 1.5px var(--gold); opacity: 0.9;
@@ -280,14 +283,31 @@ body.idle { cursor: none; }
 .question.with-img .q-body, .reveal.with-img .reveal-body { flex-direction: row; align-items: stretch; }
 .q-media {
   position: relative; flex: 1.5; min-height: 0; border-radius: 1.2rem; overflow: hidden;
-  border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9); background: #000;
+  border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9); background: #07110d;
   animation: fadeUp 0.8s var(--ease) both;
 }
-.q-media img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.q-media-img { object-fit: contain; }
-.q-media-bg { object-fit: cover; filter: blur(40px) brightness(0.55) saturate(1.2); transform: scale(1.2); }
-.q-media.reveal-blur .q-media-img { animation: unblur var(--dur) linear forwards; }
+.q-media-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(40px) brightness(0.5) saturate(1.2); transform: scale(1.2); }
+.q-media-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.q-media-img { display: block; max-width: 100%; max-height: 100%; }
+/* Effect: wazig → scherp */
+.fx-wazig .q-media-img { animation: unblur var(--dur) linear forwards; }
 @keyframes unblur { 0% { filter: blur(60px) saturate(1.4); transform: scale(1.25); } 100% { filter: blur(0) saturate(1); transform: scale(1); } }
+.fx-wazig .q-media-bg, .fx-zoom .q-media-bg, .fx-puzzel .q-media-bg, .fx-blokjes .q-media-bg { opacity: 0; }
+/* Effect: extreem ingezoomd → langzaam uitzoomen (exponentieel, voelt gelijkmatig) */
+.fx-zoom .q-media-img { transform-origin: var(--fx) var(--fy); animation: zoomOut var(--dur) linear forwards; }
+@keyframes zoomOut {
+  0% { transform: scale(12); } 10% { transform: scale(9.3); } 20% { transform: scale(7.3); } 30% { transform: scale(5.7); }
+  40% { transform: scale(4.4); } 50% { transform: scale(3.46); } 60% { transform: scale(2.7); } 70% { transform: scale(2.1); }
+  80% { transform: scale(1.64); } 90% { transform: scale(1.28); } 100% { transform: scale(1); }
+}
+/* Effect: schuifpuzzel */
+.fx-frame { position: relative; }
+.pz { position: absolute; transition: left 0.7s var(--ease), top 0.7s var(--ease), box-shadow 0.4s; box-shadow: inset 0 0 0 2px rgba(5, 12, 9, 0.9); }
+.pz.moving { z-index: 2; box-shadow: inset 0 0 0 2px var(--gold), 0 10px 30px rgba(0, 0, 0, 0.7); }
+.fx-frame.solved .pz { box-shadow: none; }
+/* Effect: blokje voor blokje */
+.bk { position: absolute; background: #0b1a14; box-shadow: inset 0 0 0 1px rgba(227, 194, 122, 0.12); transition: opacity 0.6s, transform 0.6s var(--ease); }
+.bk.gone { opacity: 0; transform: scale(0.6); }
 .with-img .q-panel, .with-img .reveal-main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; min-width: 0; }
 .q-emoji { font-size: 7rem; text-align: center; line-height: 1; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5)); animation: pop 0.8s var(--spring) both; }
 .q-panel { display: flex; flex-direction: column; gap: 1.2rem; }
@@ -398,6 +418,7 @@ body.idle { cursor: none; }
 .ab-label { font-size: 0.85rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--muted); }
 .ab-text { font-family: var(--display); font-size: 3.6rem; line-height: 1.05; color: var(--gold-3); display: flex; align-items: center; gap: 0.6em; }
 .ab-text.num { font-size: 5rem; }
+.ab-text.long { font-size: 2.4rem; }
 .ab-text small { font-size: 0.45em; color: var(--muted); }
 .ab-text .shape { font-size: 0.6em; color: var(--c0); }
 .ab-text .shape.s1 { color: var(--c1); } .ab-text .shape.s2 { color: var(--c2); } .ab-text .shape.s3 { color: var(--c3); }

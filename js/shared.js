@@ -81,6 +81,7 @@
     out.label = QK.TYPE_LABELS[q.type] || q.type;
     const resolveJuist = (opts, j) => {
       if (typeof j === "number") return j;
+      if (Array.isArray(j)) return resolveJuist(opts, j[0]);
       const k = opts.findIndex((o) => QK.normalize(o) === QK.normalize(j));
       return k < 0 ? 0 : k;
     };
@@ -136,6 +137,15 @@
         out.opties = q.antwoorden || [];
         out.juistIdx = 0;
     }
+    if (out.kind === "mc") {
+      // Meerdere goede antwoorden: juist: [0, 2] of juist: "alle"
+      if (String(q.juist).toLowerCase() === "alle") out.juistSet = out.opties.map((_, k) => k);
+      else if (Array.isArray(q.juist)) out.juistSet = q.juist.map((j) => resolveJuist(out.opties, j));
+      else out.juistSet = [out.juistIdx];
+      out.juistIdx = out.juistSet[0];
+    }
+    // Foto-effect (alleen bij type "onthulling"): "wazig" | "zoom" | "puzzel" | "blokjes"
+    if (q.type === "onthulling") out.effect = q.effect || "wazig";
     return out;
   };
 

@@ -27,102 +27,195 @@
      slider       min, max, juist, stap (optioneel), eenheid (optioneel), marge (optioneel)
      wie          alleen de vraag — spelers stemmen op elkaar
      onthulling   afbeelding + óf (antwoorden + juist) óf geaccepteerd.
-                  De foto begint wazig en wordt scherper. Sneller = meer punten.
+                  effect: "wazig" (standaard) | "zoom" | "puzzel" | "blokjes"
+                  zoomOp: [x, y] in procenten — waar de zoom begint (alleen bij "zoom")
+                  Sneller goed = meer punten.
+
+   Extra:
+     juist: "alle" of juist: [0, 2]  → meerdere goede antwoorden (meerkeuze)
+     ronde: "Naam"                    → zet bij de EERSTE vraag van een ronde
+     tussenstand: true                → na deze vraag komt de tussenstand
    ========================================================================== */
 
 window.QUIZ = {
-  titel: "De Grote Kerstquiz",
+  titel: "De Mo Hutso Kerstquiz",
   ondertitel: "Kerst 2026",
 
   instellingen: {
-    standaardTijd: 20,        // seconden per vraag als je geen 'tijd' opgeeft
-    tussenstandElke: 5,       // na hoeveel vragen een tussenstand
-    aftellen: 4,              // seconden dat de vraag op tv staat voordat je mag antwoorden
-    // Optioneel: vaste link voor de QR-code (handig als je lokaal test).
-    // Laat leeg om automatisch de huidige pagina te gebruiken.
+    standaardTijd: 20,
+    aftellen: 4,
     publiekeUrl: "",
   },
 
   vragen: [
+    /* ============ RONDE 1 — WIE VAN ONS…? ============ */
+    { ronde: "Wie van ons…?", type: "wie", vraag: "Wie van ons belandt als eerste in een Netflix-documentaire?" },
+    { type: "wie", vraag: "Wie van ons heeft om 6 uur 's ochtends op de afterparty nog het meeste te vertellen?" },
+    { type: "wie", vraag: "Wie van ons emigreert als volgende, net als Nilas?" },
+    { type: "wie", vraag: "Wie van ons gaat als eerste dood in een zombie-apocalyps?" },
+    { type: "wie", vraag: "Wie van ons wordt als eerste beroemd?", tussenstand: true },
+
+    /* ============ RONDE 2 — OVER ONS ============ */
+    {
+      ronde: "Over ons",
+      type: "meerkeuze",
+      vraag: "Is Keanu homo?",
+      emoji: "🏳️‍🌈",
+      antwoorden: ["Ja", "Keanu is homo", "Ik wil Keanu", "Joyce is lekker"],
+      juist: "alle",
+    },
     {
       type: "meerkeuze",
-      vraag: "Uit welk land komt de traditie van de kerstboom oorspronkelijk?",
-      emoji: "🎄",
-      antwoorden: ["Duitsland", "Noorwegen", "Engeland", "Finland"],
-      juist: 0,
-      tijd: 20,
+      vraag: "Caitlyn is grafisch vormgever bij een bedrijf dat sauna's verkoopt. Wat verhuurt een ander label van hetzelfde bedrijf?",
+      emoji: "🧖",
+      antwoorden: ["Hotelkamers per uur", "Hottubs voor festivals", "Saunapakken", "Romantische boomhutten"],
+      juist: "Hotelkamers per uur",
     },
     {
-      type: "waarnietwaar",
-      vraag: "Sinterklaas is de inspiratie voor de Amerikaanse Santa Claus.",
-      emoji: "🎅",
-      juist: true,
-      tijd: 15,
+      type: "meerkeuze",
+      vraag: "Wat is de DJ-naam van Jonah?",
+      emoji: "🎧",
+      antwoorden: ["Solidek", "Soliddick", "Solid Snake", "DJ Doorpraat"],
+      juist: "Soliddick",
     },
     {
-      type: "open",
-      vraag: "Hoe heet het rendier met de rode neus?",
-      emoji: "🦌",
-      geaccepteerd: ["Rudolf", "Rudolph"],
+      type: "meerkeuze",
+      vraag: "Bij wie kunnen Tim en Jean (als ze hun best doen) naar binnen gluren vanuit hun nieuwe appartement?",
+      emoji: "🔭",
+      antwoorden: ["Thomas", "Kenly", "Bas en Caitlyn", "Keanu en Joyce"],
+      juist: "Thomas",
+    },
+    {
+      type: "meerkeuze",
+      vraag: "Wat gebeurde er met Thomas' vorige motor?",
+      emoji: "🏍️",
+      antwoorden: ["Gestolen", "Total loss gereden", "Verkocht voor een Awakenings-ticket", "Weggegeven aan Kenly"],
+      juist: "Gestolen",
+      tussenstand: true,
+    },
+
+    /* ============ RONDE 3 — FOTORONDE ============ */
+    {
+      ronde: "Fotoronde: wie is dit?",
+      type: "foto",
+      vraag: "Wie is dit?",
+      afbeelding: "images/foto-11.jpg",
+      geaccepteerd: ["Keanu"],
       tijd: 25,
     },
     {
-      type: "schatting",
-      vraag: "Hoeveel kerstbomen worden er jaarlijks in Nederland verkocht?",
-      emoji: "🌲",
-      juist: 2200000,
-      eenheid: "bomen",
-      marge: 1500000,
+      type: "onthulling",
+      effect: "zoom",
+      zoomOp: [43, 39],
+      vraag: "Van wie is deze close-up?",
+      afbeelding: "images/foto-12.jpg",
+      geaccepteerd: ["Tim"],
       tijd: 25,
     },
     {
-      type: "wie",
-      vraag: "Wie van ons eet stiekem de meeste kerstkransjes uit de boom?",
-      tijd: 20,
-    },
-    {
-      type: "volgorde",
-      vraag: "Zet deze kerstfilms op volgorde van verschijnen — oudste eerst.",
-      items: ["It's a Wonderful Life", "Home Alone", "Love Actually", "The Polar Express"],
-      labelBoven: "Oudst",
-      labelOnder: "Nieuwst",
+      type: "onthulling",
+      effect: "puzzel",
+      vraag: "Wie is dit?",
+      afbeelding: "images/foto-13.jpg",
+      geaccepteerd: ["Thomas"],
       tijd: 30,
     },
     {
       type: "foto",
-      vraag: "Wat zie je hier?",
-      afbeelding: "images/voorbeeld-ster.svg",
-      antwoorden: ["Kerstster", "Zeester", "Sneeuwvlok", "Vuurwerk"],
-      juist: "Kerstster",
-      tijd: 20,
-    },
-    {
-      type: "slider",
-      vraag: "In welk jaar verscheen 'All I Want for Christmas Is You' van Mariah Carey?",
-      emoji: "🎤",
-      min: 1980,
-      max: 2010,
-      stap: 1,
-      juist: 1994,
-      marge: 8,
-      tijd: 20,
+      vraag: "Wie staat hier naast Nanda?",
+      afbeelding: "images/foto-14.jpg",
+      geaccepteerd: ["Jerney"],
+      tijd: 25,
     },
     {
       type: "onthulling",
-      vraag: "Welk kerstsymbool wordt langzaam zichtbaar?",
-      afbeelding: "images/voorbeeld-bal.svg",
-      geaccepteerd: ["Kerstbal", "Bal", "Kerstbal ornament", "Ornament"],
+      effect: "blokjes",
+      vraag: "Who is this queen? 👑",
+      afbeelding: "images/foto-15.jpg",
+      geaccepteerd: ["Jonah", "Johan", "Soliddick"],
+      tijd: 30,
+      tussenstand: true,
+    },
+
+    /* ============ RONDE 4 — SCHATTEN EN SCHUIVEN ============ */
+    {
+      ronde: "Schatten en schuiven",
+      type: "volgorde",
+      vraag: "In welke volgorde kwamen deze mensen in de Mo Hutso-groep?",
+      items: ["Jerney", "Caitlyn", "Lotte", "Nanda"],
+      labelBoven: "Eerst erbij",
+      labelOnder: "Laatst erbij",
+      tijd: 30,
+    },
+    {
+      type: "schatting",
+      vraag: "Hoeveel geld staat er op de bank bij Kenly?",
+      emoji: "💰",
+      juist: 100000,
+      eenheid: "euro",
+      marge: 80000,
+      tijd: 25,
+    },
+    {
+      type: "slider",
+      vraag: "Hoeveel jaar zat Keanu thuis voordat hij eindelijk een baan vond?",
+      emoji: "🛋️",
+      min: 0,
+      max: 10,
+      stap: 1,
+      juist: 6,
+      eenheid: "jaar",
+      marge: 4,
+    },
+    {
+      type: "slider",
+      vraag: "Hoeveel procent van de tijd praat Jonah door iemand anders heen?",
+      emoji: "🗣️",
+      min: 0,
+      max: 100,
+      stap: 1,
+      juist: 87,
+      eenheid: "%",
+      marge: 35,
+      tussenstand: true,
+    },
+
+    /* ============ RONDE 5 — DE FINALE ============ */
+    {
+      ronde: "De finale",
+      type: "meerkeuze",
+      vraag: "Hoe heet de eigenaar van het restaurant waar de boys jaarlijks eten?",
+      emoji: "🍣",
+      antwoorden: ["Mr Chi", "Mr Chu", "Meneer Chi Sr.", "Chef Chi"],
+      juist: "Mr Chi",
+    },
+    {
+      type: "foto",
+      vraag: "Hoe noemden we deze baard van Bas?",
+      afbeelding: "images/foto-21.jpg",
+      geaccepteerd: ["Allah akbar baard", "Allahu akbar baard", "Allahu akbar", "Allah akbar", "Terroristenbaard"],
+      tijd: 30,
+    },
+    {
+      type: "foto",
+      vraag: "Wie maakte deze meme, en wie staat erop?",
+      afbeelding: "images/foto-22.jpg",
+      antwoorden: [
+        "Gemaakt door Thomas, op de foto Jeremy",
+        "Gemaakt door Jeremy, op de foto Thomas",
+        "Gemaakt door Jonah, op de foto Jeremy",
+        "Gemaakt door Thomas, op de foto Kenly",
+      ],
+      juist: 0,
       tijd: 25,
     },
     {
       type: "meerkeuze",
-      vraag: "Finale-vraag! Wat is het populairste kerstdiner in Nederland?",
-      emoji: "🍽️",
-      antwoorden: ["Gourmetten", "Kalkoen", "Fondue", "Rollade"],
-      juist: "Gourmetten",
-      tijd: 20,
+      vraag: "Waarom gaan Bas en Cait op 13 oktober 2028 trouwen?",
+      afbeelding: "images/foto-23.jpg",
+      antwoorden: ["Omdat het vrijdag de 13e is", "Omdat Keanu dan pas verlof heeft", "Omdat Joyce dan pas kan", "Omdat GTA 6 dan hopelijk uit is"],
+      juist: "Omdat het vrijdag de 13e is",
       dubbel: true,
-      uitleg: "Gourmetten staat al jaren bovenaan het Nederlandse kerstmenu.",
     },
   ],
 };

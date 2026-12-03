@@ -443,6 +443,7 @@
       vraag: q.vraag,
       dubbel: !!q.dubbel,
       tijd: q.tijd,
+      ronde: roundInfo(q.index),
     };
     if (q.kind === "mc") {
       pq.opties = q.opties;
@@ -479,7 +480,7 @@
   function correctText(q) {
     switch (q.kind) {
       case "mc":
-        return q.opties[q.juistIdx];
+        return q.juistSet.map((k) => q.opties[k]).join(" / ");
       case "open":
         return (q.geaccepteerd || [])[0] || "";
       case "number":
@@ -580,7 +581,7 @@
       case "reveal": {
         const done = G.qi + 1;
         if (done >= QS.length) goPodium();
-        else if (S.tussenstandElke > 0 && done % S.tussenstandElke === 0) goScoreboard();
+        else if (scoreboardAfter(G.qi)) goScoreboard();
         else startQuestion(G.qi + 1);
         break;
       }
@@ -592,6 +593,15 @@
         if (G.podiumDone) goFinal();
         break;
     }
+  }
+
+  function scoreboardAfter(i) {
+    if (QS.some((q) => q.tussenstand)) return !!(QS[i] && QS[i].tussenstand);
+    return S.tussenstandElke > 0 && (i + 1) % S.tussenstandElke === 0;
+  }
+  function roundInfo(i) {
+    if (!QS[i] || !QS[i].ronde) return null;
+    return { n: QS.slice(0, i + 1).filter((q) => q.ronde).length, naam: QS[i].ronde };
   }
 
   function skipQuestion() {
@@ -800,7 +810,7 @@
         const res = { answered: !!a, correct: false, points: 0, base: 0, speed: 0, streakBonus: 0 };
         if (a) {
           const sf = Math.max(0, 1 - a.t / T);
-          if (q.kind === "mc") res.correct = a.value === q.juistIdx;
+          if (q.kind === "mc") res.correct = q.juistSet.includes(a.value);
           if (q.kind === "open") res.correct = a.override !== undefined ? a.override : a.auto;
           if (q.kind === "mc" || q.kind === "open") {
             if (res.correct) {
@@ -922,6 +932,7 @@
   }
 
   function stage(html, cls = "") {
+    clearFx();
     const st = $("#stage");
     st.className = "stage " + cls;
     $(".tv").dataset.stage = cls;
@@ -1010,6 +1021,7 @@
     stage(
       `
       <div class="intro">
+        ${roundInfo(G.qi) ? `<div class="intro-round"><span>Ronde ${roundInfo(G.qi).n}</span>${esc(roundInfo(G.qi).naam)}</div>` : ""}
         <div class="intro-num">${String(G.qi + 1).padStart(2, "0")}</div>
         <div class="intro-type">${esc(q.label)}</div>
         ${badge(q)}
@@ -1024,8 +1036,15 @@
   /* ---------- Vraag ---------- */
   function mediaHtml(q, forReveal) {
     if (q.afbeelding) {
-      const blur = q.type === "onthulling" && !forReveal;
-      return `<div class="q-media ${blur ? "reveal-blur" : ""}" ${blur ? `style="--dur:${q.tijd}s"` : ""}><img class="q-media-bg" src="${esc(q.afbeelding)}" alt=""><img class="q-media-img" src="${esc(q.afbeelding)}" alt=""></div>`;
+      const fx = q.type === "onthulling" && !forReveal ? q.effect : "";
+      const src = esc(q.afbeelding);
+      const focus = Array.isArray(q.zoomOp) ? q.zoomOp : [50, 40];
+      const style = fx ? `style="--dur:${q.tijd * 0.92}s;--fx:${focus[0]}%;--fy:${focus[1]}%"` : "";
+      const inner =
+        fx === "puzzel" || fx === "blokjes"
+          ? `<div class="fx-frame" id="fxFrame"></div>`
+          : `<img class="q-media-img" src="${src}" alt="" onerror="this.closest('.q-media').remove()">`;
+      return `<div class="q-media ${fx ? "fx-" + fx : ""}" ${style}><img class="q-media-bg" src="${src}" alt=""><div class="q-media-inner">${inner}</div></div>`;
     }
     if (q.emoji) return `<div class="q-emoji">${esc(q.emoji)}</div>`;
     return "";
@@ -1039,7 +1058,7 @@
         if (counts) {
           const c = counts[i] || 0;
           const pct = total ? Math.round((c / total) * 100) : 0;
-          cls = i === q.juistIdx ? "correct" : "wrong";
+          cls = q.juistSet.includes(i) ? "correct" : "wrong";
           extra = `<span class="opt-count">${c}</span><i class="opt-fill" style="--w:${pct}%"></i>`;
         }
         return `<div class="opt c${i} ${cls}" style="animation-delay:${i * 0.07}s"><span class="shape">${QK.SHAPES[i]}</span><span class="opt-t">${esc(o)}</span>${extra}${
@@ -1091,6 +1110,103 @@
       "stage-question"
     );
     renderAnsweredBar();
+    if (q.type === "onthulling" && (q.effect === "puzzel" || q.effect === "blokjes")) startTileEffect(q);
+  }
+
+  /* ---------- Puzzel- en blokjes-effect ---------- */
+  let fxTimers = [];
+  function clearFx() {
+    fxTimers.forEach(clearTimeout);
+    fxTimers = [];
+  }
+  function startTileEffect(q) {
+    clearFx();
+    const img = new Image();
+    img.onload = () => {
+      const frame = $("#fxFrame");
+      if (!frame) return;
+      const box = frame.parentElement.getBoundingClientRect();
+      const r = img.naturalWidth / img.naturalHeight;
+      const w = Math.min(box.width, box.height * r);
+      const h = w / r;
+      frame.style.width = w + "px";
+      frame.style.height = h + "px";
+      const portrait = r < 1;
+      const total = q.tijd * 1000 * 0.9;
+      const url = `url("${q.afbeelding.replace(/"/g, '\\"')}")`;
+      if (q.effect === "puzzel") {
+        const cols = portrait ? 3 : 4,
+          rows = portrait ? 4 : 3,
+          n = cols * rows;
+        // slot[k] = tegel die op plek k ligt
+        let slot = QK.shuffle([...Array(n).keys()]);
+        while (slot.some((t, k) => t === k) && Math.random() < 0.97) slot = QK.shuffle([...Array(n).keys()]);
+        const tiles = [];
+        for (let t = 0; t < n; t++) {
+          const el = document.createElement("div");
+          el.className = "pz";
+          el.style.width = 100 / cols + "%";
+          el.style.height = 100 / rows + "%";
+          el.style.backgroundImage = url;
+          el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+          el.style.backgroundPosition = `${((t % cols) / (cols - 1)) * 100}% ${(Math.floor(t / cols) / (rows - 1)) * 100}%`;
+          frame.appendChild(el);
+          tiles.push(el);
+        }
+        const place = (t, k) => {
+          tiles[t].style.left = ((k % cols) * 100) / cols + "%";
+          tiles[t].style.top = (Math.floor(k / cols) * 100) / rows + "%";
+        };
+        slot.forEach((t, k) => place(t, k));
+        // Wissels plannen: per plek de juiste tegel terugschuiven
+        const swaps = [];
+        const s2 = slot.slice();
+        QK.shuffle([...Array(n).keys()]).forEach((k) => {
+          if (s2[k] === k) return;
+          const j = s2.indexOf(k);
+          swaps.push([s2[k], k, j]); // tegel k gaat naar plek k, tegel s2[k] naar plek j
+          [s2[k], s2[j]] = [s2[j], s2[k]];
+        });
+        const step = (total - 800) / Math.max(1, swaps.length);
+        swaps.forEach(([other, home, from], i) => {
+          fxTimers.push(
+            setTimeout(() => {
+              place(home, home);
+              place(other, from);
+              tiles[home].classList.add("moving");
+              tiles[other].classList.add("moving");
+              setTimeout(() => {
+                tiles[home].classList.remove("moving");
+                tiles[other].classList.remove("moving");
+              }, 700);
+              QK.sound.tone(520 + i * 40, { dur: 0.08, type: "triangle", vol: 0.05 });
+            }, 600 + step * (i + 1))
+          );
+        });
+        fxTimers.push(setTimeout(() => frame.classList.add("solved"), total + 300));
+      } else {
+        const cols = portrait ? 6 : 8,
+          rows = portrait ? 8 : 6,
+          n = cols * rows;
+        frame.style.backgroundImage = url;
+        frame.style.backgroundSize = "100% 100%";
+        const cells = [];
+        for (let k = 0; k < n; k++) {
+          const el = document.createElement("div");
+          el.className = "bk";
+          el.style.width = 100 / cols + "%";
+          el.style.height = 100 / rows + "%";
+          el.style.left = ((k % cols) * 100) / cols + "%";
+          el.style.top = (Math.floor(k / cols) * 100) / rows + "%";
+          frame.appendChild(el);
+          cells.push(el);
+        }
+        const order = QK.shuffle(cells);
+        const step = total / n;
+        order.forEach((el, i) => fxTimers.push(setTimeout(() => el.classList.add("gone"), step * (i + 1))));
+      }
+    };
+    img.src = q.afbeelding;
   }
 
   function renderAnsweredBar() {
@@ -1169,7 +1285,13 @@
 
     if (q.kind === "mc") {
       main = `
-        <div class="answer-banner"><span class="ab-label">Het juiste antwoord</span><span class="ab-text"><span class="shape s${q.juistIdx}">${QK.SHAPES[q.juistIdx]}</span>${esc(q.opties[q.juistIdx])}</span></div>
+        <div class="answer-banner"><span class="ab-label">${q.juistSet.length > 1 ? "De juiste antwoorden" : "Het juiste antwoord"}</span><span class="ab-text ${correctText(q).length > 28 ? "long" : ""}">${
+          q.juistSet.length === q.opties.length && q.opties.length > 1
+            ? "Allemaal goed 😏"
+            : q.juistSet.length > 1
+            ? q.juistSet.map((k) => esc(q.opties[k])).join(" &amp; ")
+            : `<span class="shape s${q.juistIdx}">${QK.SHAPES[q.juistIdx]}</span>${esc(q.opties[q.juistIdx])}`
+        }</span></div>
         ${optionCards(q, R.counts, nAns)}`;
     } else if (q.kind === "open") {
       const groups = G.reviewGroups || [];
@@ -1284,7 +1406,7 @@
       "stage-reveal"
     );
     const done = G.qi + 1;
-    const nextLabel = done >= QS.length ? "naar de finale" : S.tussenstandElke > 0 && done % S.tussenstandElke === 0 ? "tussenstand" : "volgende vraag";
+    const nextLabel = done >= QS.length ? "naar de finale" : scoreboardAfter(G.qi) ? "tussenstand" : "volgende vraag";
     $("#bottom").innerHTML = `${winnersHtml}<div class="next-hint"><kbd>spatie</kbd> ${nextLabel}</div>`;
   }
 

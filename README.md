@@ -36,9 +36,11 @@ Alle vragen staan in **`questions.js`**. Bovenaan dat bestand staat per vraagtyp
 | `volgorde` | `items: [...]` in de juiste volgorde (de app husselt ze zelf) |
 | `slider` | `min`, `max`, `juist`, optioneel `stap`, `eenheid`, `marge` |
 | `wie` | alleen `vraag` |
-| `onthulling` | `afbeelding` + (`antwoorden` + `juist`) **of** `geaccepteerd` |
+| `onthulling` | `afbeelding` + (`antwoorden` + `juist`) **of** `geaccepteerd`, plus `effect`: `"wazig"`, `"zoom"` (met `zoomOp: [x, y]`), `"puzzel"` of `"blokjes"` |
 
 Voor elke vraag kun je ook deze velden gebruiken: `tijd` (seconden), `dubbel: true`, `emoji`, `afbeelding`, `uitleg`.
+
+Rondes en tussenstand: zet `ronde: "Naam"` bij de eerste vraag van een ronde (verschijnt op het introscherm) en `tussenstand: true` bij de vraag waarna de tussenstand moet komen. Meerdere goede antwoorden bij meerkeuze: `juist: "alle"` of `juist: [0, 2]`.
 
 Je eigen foto's zet je in **`images/`**. Daarna verwijs je ernaar met bijvoorbeeld `afbeelding: "images/kerst-2019.jpg"`. Let op hoofdletters, want GitHub Pages is daar strikt in.
 

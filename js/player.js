@@ -336,6 +336,7 @@
       `
       ${header(v)}
       <div class="center-msg intro-m fade-up">
+        ${v.q.ronde ? `<div class="intro-round m"><span>Ronde ${v.q.ronde.n}</span>${esc(v.q.ronde.naam)}</div>` : ""}
         <div class="eyebrow">Vraag ${v.qi + 1} van ${v.total}</div>
         <div class="intro-type">${esc(v.q.label)}</div>
         ${v.q.dubbel ? `<div class="badge-double">✦ Dubbele punten ✦</div>` : ""}
