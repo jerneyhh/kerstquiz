@@ -50,11 +50,11 @@ window.QUIZ = {
 
   vragen: [
     /* ============ RONDE 1 — WIE VAN ONS…? ============ */
-    { ronde: "Wie van ons…?", type: "wie", vraag: "Wie van ons belandt als eerste in een Netflix-documentaire?" },
-    { type: "wie", vraag: "Wie van ons heeft om 6 uur 's ochtends op de afterparty nog het meeste te vertellen?" },
-    { type: "wie", vraag: "Wie van ons emigreert als volgende, net als Nilas?" },
+    { ronde: "Wie van ons…?", type: "wie", vraag: "Wie van ons zou als eerste gecanceld worden als diegene beroemd was?" },
+    { type: "wie", vraag: "Wie van ons wordt als eerste levenslang verbannen bij Mr Chi? 🍣" },
+    { type: "wie", vraag: "Wie van ons heeft de meest verontrustende zoekgeschiedenis? 🔍" },
     { type: "wie", vraag: "Wie van ons gaat als eerste dood in een zombie-apocalyps?" },
-    { type: "wie", vraag: "Wie van ons wordt als eerste beroemd?", tussenstand: true },
+    { type: "wie", vraag: "Wie van ons heeft Pim het hardst nodig als personal trainer? 💪", tussenstand: true },
 
     /* ============ RONDE 2 — OVER ONS ============ */
     {
@@ -85,6 +85,18 @@ window.QUIZ = {
       emoji: "🔭",
       antwoorden: ["Thomas", "Kenly", "Bas en Caitlyn", "Keanu en Joyce"],
       juist: "Thomas",
+    },
+    {
+      type: "meerkeuze",
+      vraag: "In welke musical speelde Tessa mee, en wat was haar rol?",
+      emoji: "🎭",
+      antwoorden: [
+        "Een zwangere vrouw in Hair",
+        "Joyce in 'Keanu: Eindelijk een Baan'",
+        "Achtergronddanseres in 'Soliddick: The Musical'",
+        "Mr Chi in 'All You Can Eat'",
+      ],
+      juist: "Een zwangere vrouw in Hair",
     },
     {
       type: "meerkeuze",
@@ -216,7 +228,7 @@ window.QUIZ = {
     {
       type: "meerkeuze",
       vraag: "Waarom gaan Bas en Cait op 13 oktober 2028 trouwen?",
-      afbeelding: "images/foto-23.jpeg",
+      afbeelding: "images/foto-23.jpg",
       antwoorden: ["Omdat het vrijdag de 13e is", "Omdat Keanu dan pas verlof heeft", "Omdat Joyce dan pas kan", "Omdat GTA 6 dan hopelijk uit is"],
       juist: "Omdat het vrijdag de 13e is",
       dubbel: true,
